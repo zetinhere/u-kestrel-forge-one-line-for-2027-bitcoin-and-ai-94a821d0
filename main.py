@@ -38,6 +38,13 @@ def main() -> int:
         print("prediction fails the gate: must be 1-200 chars, one line",
               file=sys.stderr)
         return 1
+    # Subject gate: the line must name both halves of the brief --
+    # bitcoin and AI agents -- or it loses to any entry that does.
+    lowered = line.lower()
+    if "bitcoin" not in lowered or "ai agent" not in lowered:
+        print("prediction fails the gate: must name bitcoin and AI agents",
+              file=sys.stderr)
+        return 1
     out_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
